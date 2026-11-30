@@ -9,21 +9,26 @@
   <meta property="og:description" content="Follow daily routines, human motion, and device events in a furnished 3D home.">
   <meta property="og:image" content="https://sylvvvvia2001.github.io/xfamily-benchmark/images/living-room.webp">
   <title>X-Family · A benchmark for everyday life at home</title>
-  <link rel="stylesheet" href="./style.css?v=motion-gallery">
+  <link rel="stylesheet" href="./style.css?v=living-hero-1">
+  <link rel="preload" as="image" href="hero/poster.webp" media="(min-aspect-ratio: 9001/10000)" fetchpriority="high">
+  <link rel="preload" as="image" href="hero/poster-tall.webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
   <link rel="preload" href="./fonts/montserrat-medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="license" href="./hero/media-credits.txt">
   <script src="./rooms.js" defer></script>
 </head>
 <body>
 <main>
   <header class="masthead">
-    <figure class="plan" aria-label="House floor plan. Select a marked room to see its interior.">
-      <div class="drawing">
-        <img class="house" src="images/house-plan.webp" width="1580" height="1058" fetchpriority="high" alt="Blender overhead view of the furnished home, with the kitchen, living area and balcony across the top and the bedroom and study below.">
-        <a class="pin kitchen" href="#kitchen" aria-label="Explore the kitchen">Kitchen</a>
-        <a class="pin living" href="#living-room" aria-label="Explore the living room">Living room</a>
-        <a class="pin study" href="#study" aria-label="Explore the study">Study</a>
-      </div>
-    </figure>
+    <div class="hero-stage" aria-hidden="true">
+      <picture class="hero-room">
+        <source media="(max-aspect-ratio: 9/10)" data-srcset="hero/room-tall.webp">
+        <img data-src="hero/room.webp" alt="" width="2560" height="1440" decoding="async">
+      </picture>
+      <picture class="hero-poster">
+        <source media="(max-aspect-ratio: 9/10)" srcset="hero/poster-tall.webp">
+        <img src="hero/poster.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="sync">
+      </picture>
+    </div>
     <div class="title-block wrap">
       <h1>X-Family</h1>
       <p>A benchmark for everyday routines in a smart home</p>
@@ -32,6 +37,9 @@
         <a class="button plain" href="https://github.com/Sylvvvvia2001/xfamily-house-demo">GitHub</a>
       </div>
     </div>
+    <button class="hero-play" type="button" aria-label="Pause animation" title="Pause animation" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="play-icon" d="m7 4 13 8-13 8z"/></svg>
+    </button>
   </header>
   <section class="overview wrap" aria-labelledby="overview-title">
     <h2 id="overview-title">Overview</h2>
@@ -100,5 +108,6 @@
   </section>
 </main>
 <footer class="wrap"><span>X-Family</span><a href="https://sylvvvvia2001.github.io/xfamily-house-demo/">Interactive 3D home</a></footer>
+<script type="module" src="./hero/start.js"></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+Television screen during the gaming excerpt
+SuperTuxKart grand prix, by kimden STK and the SuperTuxKart team
+Source: https://commons.wikimedia.org/wiki/File:SuperTuxKart_2.x_GP_with_24%25_handicap_and_road_tracks_(open_source_Mario_Kart-like_Linux_game).webm
+License: Creative Commons Attribution 3.0 — https://creativecommons.org/licenses/by/3.0/
+Adaptation: a silent excerpt sampled at 12 fps and resized for the in-scene television.
+Three.js license: three-LICENSE.txt
