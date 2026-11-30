@@ -22,19 +22,19 @@ a:focus-visible{outline:3px solid #a4522d;outline-offset:4px}
 }
 .hero-stage { overflow: hidden; z-index: -2; }
 .hero-stage img { object-fit: cover; }
-/* A faint raster and one slow tracking band belong to the camera image. */
+/* The raster sits on the feed. Horizontal tracking errors are applied to the live image itself. */
 .hero-stage::before, .hero-stage::after {
   content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none;
 }
 .hero-stage::before {
   inset-block: 0;
-  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(13 20 19 / 3.3%) 3px 4px);
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(13 20 19 / 6.8%) 3px 4px);
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-stage.is-playing::after {
     top: -16%; height: 16%;
-    background: linear-gradient(to bottom, transparent 30%, rgb(229 239 230 / 2.6%) 62%, rgb(15 24 24 / 1.6%) 73%, transparent 94%);
-    animation: camera-tracking 11.7s linear infinite;
+    background: linear-gradient(to bottom, transparent 30%, rgb(229 239 230 / 6.5%) 62%, rgb(15 24 24 / 4%) 73%, transparent 94%);
+    animation: camera-tracking 8.6s linear infinite;
   }
   .masthead:has(.hero-play.is-paused) .hero-stage::after { animation-play-state: paused; }
 }
