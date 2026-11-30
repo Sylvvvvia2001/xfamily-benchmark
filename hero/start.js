@@ -8,7 +8,7 @@ async function start() {
     const image = room.querySelector('img');
     room.querySelector('source').srcset = new URL('room-tall.webp', base).href;
     image.src = new URL('room.webp', base).href;
-    const [viewer] = await Promise.all([import('./viewer.js'), image.decode()]);
+    const [viewer] = await Promise.all([import('./viewer.js?v=2'), image.decode()]);
     button.classList.remove('is-paused');
     button.title = 'Pause animation';
     button.setAttribute('aria-label',button.title);
