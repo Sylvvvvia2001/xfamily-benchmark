@@ -1,4 +1,4 @@
-@font-face{font-family:Montserrat;font-style:normal;font-weight:500;src:url("./fonts/montserrat-medium.ttf") format("truetype");font-display:swap}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:500;src:url("./fonts/montserrat-medium-latin.woff") format("woff");font-display:swap}
 :root{--paper:#fcfbf8;--ink:#202e2a;--muted:#4d5e56;--rule:#d6d9cf;--accent:#284b40;--sans:Montserrat,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:500 1rem/1.6 var(--sans);letter-spacing:-.5px;-webkit-font-smoothing:antialiased}
@@ -34,7 +34,7 @@ a:focus-visible{outline:3px solid #a4522d;outline-offset:4px}
   .hero-stage.is-playing::after {
     top: -16%; height: 16%;
     background: linear-gradient(to bottom, transparent 30%, rgb(229 239 230 / 6.5%) 62%, rgb(15 24 24 / 4%) 73%, transparent 94%);
-    animation: camera-tracking 8.6s linear infinite;
+    animation: camera-tracking 5.7s linear infinite;
   }
   .masthead:has(.hero-play.is-paused) .hero-stage::after { animation-play-state: paused; }
 }

@@ -10,10 +10,10 @@
   <meta property="og:description" content="Follow daily routines, human motion, and device events in a furnished 3D home.">
   <meta property="og:image" content="https://sylvvvvia2001.github.io/xfamily-benchmark/images/living-room.webp">
   <title>X-Family · A benchmark for everyday life at home</title>
-  <link rel="stylesheet" href="./style.css?v=living-hero-3">
-  <link rel="preload" as="image" href="hero/poster.webp" media="(min-aspect-ratio: 9001/10000)" fetchpriority="high">
-  <link rel="preload" as="image" href="hero/poster-tall.webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
-  <link rel="preload" href="./fonts/montserrat-medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=living-hero-4">
+  <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 9001/10000)" imagesrcset="hero/poster-1440.avif 1440w, hero/poster-2560.avif 2560w" imagesizes="max(100vw, 177.77vh)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 9/10)" imagesrcset="hero/poster-tall-640.avif 640w, hero/poster-tall-1080.avif 1080w" imagesizes="max(100vw, 50vh)" fetchpriority="high">
+  <link rel="preload" href="./fonts/montserrat-medium-latin.woff" as="font" type="font/woff" crossorigin>
   <link rel="license" href="./hero/media-credits.txt">
   <script src="./rooms.js" defer></script>
 </head>
@@ -22,12 +22,16 @@
   <header class="masthead">
     <div class="hero-stage" aria-hidden="true">
       <picture class="hero-room">
+        <source type="image/avif" media="(max-aspect-ratio: 9/10)" data-srcset="hero/room-tall-720.avif 720w, hero/room-tall-1080.avif 1080w" sizes="max(100vw, 50vh)">
+        <source type="image/avif" media="(min-aspect-ratio: 9001/10000)" data-srcset="hero/room-1600.avif 1600w, hero/room-2560.avif 2560w" sizes="max(100vw, 177.77vh)">
         <source media="(max-aspect-ratio: 9/10)" data-srcset="hero/room-tall.webp">
         <img data-src="hero/room.webp" alt="" width="2560" height="1440" decoding="async">
       </picture>
       <picture class="hero-poster">
+        <source type="image/avif" media="(max-aspect-ratio: 9/10)" srcset="hero/poster-tall-640.avif 640w, hero/poster-tall-1080.avif 1080w" sizes="max(100vw, 50vh)">
+        <source type="image/avif" media="(min-aspect-ratio: 9001/10000)" srcset="hero/poster-1440.avif 1440w, hero/poster-2560.avif 2560w" sizes="max(100vw, 177.77vh)">
         <source media="(max-aspect-ratio: 9/10)" srcset="hero/poster-tall.webp">
-        <img src="hero/poster.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="sync">
+        <img src="hero/poster.webp" elementtiming="house-first-frame" alt="" width="2560" height="1440" fetchpriority="high" decoding="sync">
       </picture>
     </div>
     <div class="title-block wrap">
@@ -66,15 +70,15 @@
       </nav>
     </div>
     <figure class="interior" id="living-room">
-      <img src="images/living-room.webp" alt="Two sofas surround a coffee table, with the dining table and kitchen beyond." width="1440" height="900" loading="lazy">
+      <img src="images/living-room.webp" alt="Two sofas surround a coffee table, with the dining table and kitchen beyond." width="1440" height="900" loading="lazy" fetchpriority="low">
       <figcaption><strong>Living room</strong><span>The coffee table holds the remote within reach of the sofas.</span></figcaption>
     </figure>
     <figure class="interior" id="kitchen">
-      <img src="images/kitchen.webp" alt="The kitchen worktop wraps around the sink, with small appliances along the wall." width="1280" height="900" loading="lazy">
+      <img src="images/kitchen.webp" alt="The kitchen worktop wraps around the sink, with small appliances along the wall." width="1280" height="900" loading="lazy" fetchpriority="low">
       <figcaption><strong>Kitchen</strong><span>The sink, countertop and appliances share a workspace for preparing a meal.</span></figcaption>
     </figure>
     <figure class="interior" id="study">
-      <img src="images/study.webp" alt="A desk and keyboard face a wall of wooden bookcases in the study." width="1440" height="1080" loading="lazy">
+      <img src="images/study.webp" alt="A desk and keyboard face a wall of wooden bookcases in the study." width="1440" height="1080" loading="lazy" fetchpriority="low">
       <figcaption><strong>Study</strong><span>A desk, keyboard and bookshelves bring work and reading into the same room.</span></figcaption>
     </figure>
   </section>
@@ -82,33 +86,33 @@
     <h2 id="motion-branches">241 motion branches</h2>
     <div class="motion-gallery">
       <figure>
-        <a href="images/motions/living-room-guitar.webp"><img src="images/motions/living-room-guitar-1120.webp" alt="A resident strums a guitar on the sofa, with the dining room visible beyond." width="1120" height="630" loading="lazy"></a>
+        <a href="images/motions/living-room-guitar.webp"><img src="images/motions/living-room-guitar-1120.webp" alt="A resident strums a guitar on the sofa, with the dining room visible beyond." width="1120" height="630" loading="lazy" fetchpriority="low"></a>
         <figcaption>Playing guitar on the sofa</figcaption>
       </figure>
       <figure>
-        <a href="images/motions/study-typing.webp"><img src="images/motions/study-typing-1120.webp" alt="Seated at the corner desk, the resident types beside a wall of bookcases." width="1120" height="630" loading="lazy"></a>
+        <a href="images/motions/study-typing.webp"><img src="images/motions/study-typing-1120.webp" alt="Seated at the corner desk, the resident types beside a wall of bookcases." width="1120" height="630" loading="lazy" fetchpriority="low"></a>
         <figcaption>Typing at the desk</figcaption>
       </figure>
       <figure>
-        <a href="images/motions/bedroom-hanger.webp"><img src="images/motions/bedroom-hanger-1120.webp" alt="The resident reaches for a hanger in the open bedroom wardrobe." width="1120" height="630" loading="lazy"></a>
+        <a href="images/motions/bedroom-hanger.webp"><img src="images/motions/bedroom-hanger-1120.webp" alt="The resident reaches for a hanger in the open bedroom wardrobe." width="1120" height="630" loading="lazy" fetchpriority="low"></a>
         <figcaption>Taking clothes out of the wardrobe</figcaption>
       </figure>
       <figure>
-        <a href="images/motions/balcony-watering.webp"><img src="images/motions/balcony-watering-1120.webp" alt="Seen from the balcony railing, the resident tips a watering can toward the potted plants." width="1120" height="630" loading="lazy"></a>
+        <a href="images/motions/balcony-watering.webp"><img src="images/motions/balcony-watering-1120.webp" alt="Seen from the balcony railing, the resident tips a watering can toward the potted plants." width="1120" height="630" loading="lazy" fetchpriority="low"></a>
         <figcaption>Watering the balcony plants</figcaption>
       </figure>
       <figure>
-        <a href="images/motions/kitchen-fridge.webp"><img src="images/motions/kitchen-fridge-1120.webp" alt="The resident reaches into the open refrigerator for milk." width="1120" height="630" loading="lazy"></a>
+        <a href="images/motions/kitchen-fridge.webp"><img src="images/motions/kitchen-fridge-1120.webp" alt="The resident reaches into the open refrigerator for milk." width="1120" height="630" loading="lazy" fetchpriority="low"></a>
         <figcaption>Getting milk from the fridge</figcaption>
       </figure>
       <figure>
-        <a href="images/motions/bathroom-handwashing.webp"><img src="images/motions/bathroom-handwashing-1120.webp" alt="The resident leans over the basin to wash her hands, her face partly visible in the mirror." width="1120" height="630" loading="lazy"></a>
+        <a href="images/motions/bathroom-handwashing.webp"><img src="images/motions/bathroom-handwashing-1120.webp" alt="The resident leans over the basin to wash her hands, her face partly visible in the mirror." width="1120" height="630" loading="lazy" fetchpriority="low"></a>
         <figcaption>Washing hands at the sink</figcaption>
       </figure>
     </div>
   </section>
 </main>
 <footer class="wrap"><span>X-Family</span><a href="https://sylvvvvia2001.github.io/xfamily-house-demo/">Interactive 3D home</a></footer>
-<script type="module" src="./hero/start.js?v=3"></script>
+<script type="module" src="./hero/start.js?v=4"></script>
 </body>
 </html>
