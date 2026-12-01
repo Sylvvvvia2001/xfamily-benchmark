@@ -4243,7 +4243,8 @@ float receiverNoise(vec2 cell) {
   return float(h >> 8u) / 16777216. - .5;
 }
 vec4 grainOver(vec4 signal, float noise, float amplitude) {
-  float amount = abs(noise) * amplitude;
+  const float grainGain = .82;
+  float amount = abs(noise) * amplitude * grainGain;
   return mix(signal, vec4(vec3(step(0., noise)), 1.), amount);
 }
 void main() {

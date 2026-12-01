@@ -35,7 +35,7 @@ async function start() {
     button.classList.remove('is-paused');
     button.title = 'Pause animation';
     button.setAttribute('aria-label',button.title);
-    await Promise.all([ready, import('./viewer.js?v=5').then(viewer=>viewer.run(stage,base,ready))]);
+    await Promise.all([ready, import('./viewer.js?v=6').then(viewer=>viewer.run(stage,base,ready))]);
   } catch (err) {
     console.warn('Showing the still view of the home.',err);
     button.hidden = true;
