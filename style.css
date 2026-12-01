@@ -1,4 +1,11 @@
 @font-face{font-family:Montserrat;font-style:normal;font-weight:500;src:url("./fonts/montserrat-medium-latin.woff") format("woff");font-display:swap}
+@font-face {
+  font-family: Workbench;
+  src: url("./fonts/workbench-wordmark.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root{--paper:#fcfbf8;--ink:#202e2a;--muted:#4d5e56;--rule:#d6d9cf;--accent:#284b40;--sans:Montserrat,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:500 1rem/1.6 var(--sans);letter-spacing:-.5px;-webkit-font-smoothing:antialiased}
@@ -38,8 +45,14 @@ a:focus-visible{outline:3px solid #a4522d;outline-offset:4px}
   width: auto; max-width: calc(100% - 6rem); margin: 0;
   padding: 2.5rem 0 clamp(2rem,5vh,4.5rem) clamp(1.5rem,5vw,6rem);
 }
-.title-block h1 { font-size: clamp(3rem,6vw,6rem); line-height: 1; letter-spacing: -.07em; }
+.title-block h1 {
+  font: 400 clamp(3rem, 7.3vw, 7.15rem)/1 Workbench, ui-monospace, monospace;
+  letter-spacing: .015em;
+  color: #f2fff5;
+  text-shadow: -.014em 0 #64ced1, .014em .01em #c57798, 0 2px 7px rgb(8 21 18 / 45%);
+}
 .title-block p { margin: .65rem 0 1.12rem; font-size: clamp(1rem,1.45vw,1.32rem); line-height: 1.4; text-wrap: balance; }
+.day-span { white-space: nowrap; }
 .links { display: flex; flex-wrap: wrap; gap: .6rem; }
 .button { display: inline-block; padding: .5rem 1.1rem; text-decoration: none; border-radius: 1.5rem; font-size: .94rem; }
 .button.primary { background: #fffdf8; color: #1d3028; border: 1px solid #fffdf8; }
@@ -51,7 +64,7 @@ a:focus-visible{outline:3px solid #a4522d;outline-offset:4px}
 @media (max-width: 680px) {
   .masthead::before { background: linear-gradient(0deg, #141411d9, #17171070 22%, transparent 47%); }
   .title-block.wrap { max-width: calc(100% - 3.8rem); padding-left: 1.2rem; }
-  .title-block p { max-width: 25ch; }
+  .title-block p { max-width: 32ch; }
   .button { font-size: .875rem; padding: .48rem .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-poster { transition: none; } }
