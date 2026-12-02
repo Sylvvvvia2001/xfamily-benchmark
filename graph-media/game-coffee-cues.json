@@ -1,0 +1,218 @@
+{
+  "fps": 30,
+  "frames": 1108,
+  "duration": 36.933333,
+  "gamingStart": 9.1,
+  "gamingEnd": 13.266667,
+  "steps": [
+    {
+      "key": "pick",
+      "skill": "pick_up",
+      "label": "Pick up the controller",
+      "frame": 0,
+      "start": 0.0,
+      "end": 3.066667,
+      "source": {
+        "branch": "personal_video.IMG_6867.right_low_surface",
+        "motion": "pickup-rule-engine_20261110/revision_06/objects/01_Living.GameController/runs/random/trajectory.npz",
+        "sourceFrameRangeInclusive": [
+          0,
+          91
+        ]
+      }
+    },
+    {
+      "key": "to_sofa",
+      "skill": "walk_to",
+      "label": "Walk to the sofa",
+      "frame": 92,
+      "start": 3.066667,
+      "end": 6.866667,
+      "source": {
+        "branch": "mixamo.standard_walk",
+        "motion": "locomotion-rebind_20261112/analysis/standard_walk.npz",
+        "route": {
+          "name": "Walk to the sofa",
+          "lengthM": 1.312,
+          "movingFrames": [
+            131,
+            174
+          ],
+          "turns": [
+            "mixamo.right_turn",
+            "mixamo.left_turn"
+          ],
+          "start": [
+            0.599,
+            -1.285
+          ],
+          "end": [
+            -0.195,
+            -0.241
+          ]
+        }
+      }
+    },
+    {
+      "key": "sit",
+      "skill": "sit_down",
+      "label": "Sit on the sofa",
+      "frame": 206,
+      "start": 6.866667,
+      "end": 9.1,
+      "source": {
+        "branch": "video_batch_20261103.sit_1_side",
+        "motion": "seat-rule-engine_20261110/revision_01/cache/sit_1_side/skeleton.npz",
+        "sourceFrameRangeInclusive": [
+          10,
+          69
+        ]
+      }
+    },
+    {
+      "key": "game",
+      "skill": "play_game",
+      "label": "Play a game",
+      "frame": 273,
+      "start": 9.1,
+      "end": 13.266667,
+      "source": {
+        "branch": "mixamo.gaming__core",
+        "motion": "evening-routine_20261112/analysis/routine.npz",
+        "sourceFrameRangeInclusive": [
+          3760,
+          3908
+        ]
+      }
+    },
+    {
+      "key": "stand",
+      "skill": "stand_up",
+      "label": "Stand with the controller",
+      "frame": 398,
+      "start": 13.266667,
+      "end": 14.933333,
+      "source": {
+        "branch": "video_batch_20261103.standup_1_side",
+        "motion": "evening-routine_20261112/sources/standup_1_side__world.npz",
+        "sourceFrameRangeInclusive": [
+          34,
+          83
+        ]
+      }
+    },
+    {
+      "key": "to_table",
+      "skill": "walk_to",
+      "label": "Walk to the coffee table",
+      "frame": 448,
+      "start": 14.933333,
+      "end": 18.733333,
+      "source": {
+        "branch": "mixamo.standard_walk",
+        "motion": "locomotion-rebind_20261112/analysis/standard_walk.npz",
+        "route": {
+          "name": "Walk to the coffee table",
+          "lengthM": 1.274,
+          "movingFrames": [
+            487,
+            530
+          ],
+          "turns": [
+            "mixamo.left_turn",
+            "mixamo.right_turn"
+          ],
+          "start": [
+            -0.224,
+            -0.312
+          ],
+          "end": [
+            0.599,
+            -1.285
+          ]
+        }
+      }
+    },
+    {
+      "key": "put",
+      "skill": "put_down",
+      "label": "Put the controller back",
+      "frame": 562,
+      "start": 18.733333,
+      "end": 22.066667,
+      "source": {
+        "branch": "personal_video.IMG_6867.right_low_surface",
+        "motion": "pickup-rule-engine_20261110/revision_06/objects/01_Living.GameController/runs/random/trajectory.npz",
+        "sourceFrameRangeInclusive": [
+          91,
+          0
+        ]
+      }
+    },
+    {
+      "key": "to_coffee",
+      "skill": "walk_to",
+      "label": "Walk to the coffee machine",
+      "frame": 662,
+      "start": 22.066667,
+      "end": 30.1,
+      "source": {
+        "branch": "mixamo.standard_walk",
+        "motion": "locomotion-rebind_20261112/analysis/standard_walk.npz",
+        "route": {
+          "name": "Walk to the dining sideboard",
+          "lengthM": 7.595,
+          "movingFrames": [
+            701,
+            884
+          ],
+          "turns": [
+            "mixamo.right_turn"
+          ],
+          "start": [
+            0.578,
+            -1.27
+          ],
+          "end": [
+            -6.481,
+            0.227
+          ]
+        }
+      }
+    },
+    {
+      "key": "coffee",
+      "skill": "operate_device",
+      "label": "Start the coffee machine",
+      "frame": 903,
+      "start": 30.1,
+      "end": 36.933333,
+      "source": {
+        "branch": "video_daily_20261104.prepare_coffee",
+        "motion": "coffee-chain_20261122/analysis/chapter_01.npz",
+        "sourceFrameRangeInclusive": [
+          0,
+          204
+        ]
+      }
+    }
+  ],
+  "deviceEvents": [
+    {
+      "command": "power_on",
+      "device": "coffee_machine",
+      "frame": 924,
+      "time": 30.8,
+      "sourceFrame": 21,
+      "indexJointDistanceM": 0.04878
+    },
+    {
+      "command": "brew",
+      "device": "coffee_machine",
+      "frame": 1075,
+      "time": 35.833333,
+      "sourceFrame": 172,
+      "indexJointDistanceM": 0.04946
+    }
+  ]
+}

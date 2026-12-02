@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://sylvvvvia2001.github.io/xfamily-benchmark/images/living-room.webp">
   <title>X-Family · 70 consecutive days in a smart home</title>
   <link rel="stylesheet" href="./style.css?v=montserrat-2">
+  <link rel="stylesheet" href="./skill-graph.css?v=warm-1">
   <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 9001/10000)" imagesrcset="hero/poster-1440.avif 1440w, hero/poster-2560.avif 2560w" imagesizes="max(100vw, 177.77vh)" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 9/10)" imagesrcset="hero/poster-tall-640.avif 640w, hero/poster-tall-1080.avif 1080w" imagesizes="max(100vw, 50vh)" fetchpriority="high">
   <link rel="preload" href="./fonts/montserrat-medium-latin.woff" as="font" type="font/woff" crossorigin>
@@ -111,8 +112,36 @@
       </figure>
     </div>
   </section>
+  <section id="skill-graph" class="graph-section wrap" aria-labelledby="skill-graph-heading">
+    <h2 id="skill-graph-heading">From skills to a sequence</h2>
+    <figure class="skill-monitor" aria-label="From playing a game to making coffee: a worked example synchronized with the resident’s motions">
+      <div class="monitor-panes">
+        <div class="skill-feed">
+          <video class="skill-film" preload="none" muted playsinline loop disablepictureinpicture aria-hidden="true" poster="./graph-media/game-coffee.webp?v=3" data-file="./graph-media/game-coffee.mp4?v=3" data-cues="./graph-media/game-coffee-cues.json?v=3"></video>
+          <canvas class="feed-signal" aria-hidden="true" width="1" height="1"></canvas>
+          <div class="feed-overlay" aria-hidden="true"></div>
+          <span class="feed-camera"><i aria-hidden="true"></i> Living room / Dining room</span>
+          <div class="feed-action"><span class="skill-caption">Pick up controller</span><i class="feed-track" aria-hidden="true"></i></div>
+          <button class="feed-toggle" type="button" aria-label="Pause skill animation" title="Pause skill animation" hidden>
+            <svg class="when-playing" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12"/></svg>
+            <svg class="when-paused" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 4 9 6-9 6z"/></svg>
+          </button>
+        </div>
+        <div class="skill-scope">
+          <div class="scope-head"><span>Skill graph</span></div>
+          <svg class="scope-map" viewBox="0 0 408 312" role="img" aria-label="The path returns to the Walk node with different destinations. Playing requires a seat and the controller. Brewing requires free hands, a cup under the spout and a brew command."></svg>
+        </div>
+      </div>
+      <figcaption class="skill-strip">
+        <span class="strip-name">Sequence</span>
+        <ol class="strip-flow" aria-label="Selected skill path"></ol>
+      </figcaption>
+    </figure>
+    <noscript><p>A resident picks up the controller, walks to the sofa, sits down and plays. He stands up, returns the controller to the coffee table and walks to the dining room to brew coffee.</p></noscript>
+  </section>
 </main>
 <footer class="wrap"><span>X-Family</span><a href="https://sylvvvvia2001.github.io/xfamily-house-demo/">Interactive 3D home</a></footer>
 <script type="module" src="./hero/start.js?v=6"></script>
+<script defer src="./skill-graph.js?v=warm-1"></script>
 </body>
 </html>
