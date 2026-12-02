@@ -63,26 +63,16 @@ a:focus-visible{outline:3px solid #a4522d;outline-offset:4px}
 .facts dl div{display:flex;flex-direction:column-reverse;align-items:flex-start;border-left:1px solid #b8c4ba;padding-left:1.2rem}
 .facts dd{font:500 clamp(2rem,3.5vw,3rem)/1.2 var(--sans);font-variant-numeric:lining-nums}
 .facts dt{font-size:.99rem;color:#354b40;margin-top:.25rem}.facts p{font-size:.93rem;color:var(--muted)}
-.rooms{padding:4.5rem 0 3.5rem}
-.section-head{display:flex;gap:1.35rem;align-items:center;justify-content:space-between;margin-bottom:1.45rem}
-.room-links{display:flex;flex-wrap:wrap;gap:.25rem}
-.room-links a{border-radius:1.4rem;padding:.36rem .78rem;font-size:.95rem;text-decoration:none;color:var(--muted)}
-.room-links a[aria-current="true"]{background:var(--ink);color:white}.room-links a:hover{box-shadow:inset 0 0 0 1px #88988e}
-.interior{scroll-margin-top:1rem;margin-bottom:1.5rem}.interior[hidden]{display:none}
-.interior img{display:block;width:100%;height:auto;max-height:30rem;aspect-ratio:2.25;object-fit:cover;object-position:50% 52%}
-.interior figcaption{display:flex;align-items:baseline;gap:1.1rem;padding:.9rem 0;border-bottom:1px solid var(--rule);color:var(--muted);font-size:.98rem}
-.interior figcaption strong{font:500 1.25rem var(--sans);color:var(--ink);white-space:nowrap}
 footer{border-top:1px solid var(--rule);padding:1.25rem 0 1.8rem;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.91rem}
 footer span{font:500 1.25rem var(--sans);color:var(--ink)}
 @media(max-width:680px){
  .wrap{width:calc(100% - 2.4rem)}
  .overview{display:block;padding:2.4rem 0}.overview p{margin-top:1.05rem}
  .facts{padding:2.5rem 0}.facts dl{grid-template-columns:1fr 1fr;gap:1.5rem .65rem}.facts dl div{padding-left:.8rem}
- .rooms{padding:2.6rem 0 2rem}.section-head{display:block}.room-links{margin-top:1.05rem}
- .interior img{aspect-ratio:1.45}.interior figcaption{display:block}.interior figcaption strong{display:block;margin-bottom:.4rem}
+
 }
 .motions {
-  padding-bottom: clamp(3.25rem, 6vw, 5.5rem);
+  padding-block: clamp(2.6rem, 5.5vw, 4.5rem) clamp(3.25rem, 6vw, 5.5rem);
 }
 .motions h2 {
   margin-bottom: clamp(1.25rem, 2.7vw, 2rem);
