@@ -10,7 +10,7 @@
   <meta property="og:description" content="A benchmark following life in a smart home for 70 consecutive days.">
   <meta property="og:image" content="https://sylvvvvia2001.github.io/xfamily-benchmark/images/living-room.webp">
   <title>X-Family · 70 consecutive days in a smart home</title>
-  <link rel="stylesheet" href="./style.css?v=pilot-1">
+  <link rel="stylesheet" href="./style.css?v=pilot-2">
   <link rel="stylesheet" href="./skill-graph.css?v=warm-1">
   <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 9001/10000)" imagesrcset="hero/poster-1440.avif 1440w, hero/poster-2560.avif 2560w" imagesizes="max(100vw, 177.77vh)" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 9/10)" imagesrcset="hero/poster-tall-640.avif 640w, hero/poster-tall-1080.avif 1080w" imagesizes="max(100vw, 50vh)" fetchpriority="high">
@@ -119,68 +119,60 @@
     <noscript><p>A resident picks up the controller, walks to the sofa, sits down and plays. He stands up, returns the controller to the coffee table and walks to the dining room to brew coffee.</p></noscript>
   </section>
   <section class="pilot-results wrap" id="results" aria-labelledby="results-title">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="pilot-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6" /></symbol></svg>
     <h2 id="results-title">Preliminary benchmark results</h2>
-    <p class="pilot-intro">The visual pilot samples six hours across 12 dates. The forecasting pilot uses device logs from all 420 resident-days.</p>
     <article class="pilot-task" id="pilot-recognition">
-      <header><h3 id="pilot-recognition-title">Action recognition</h3><p class="pilot-scope">40 reviewed clips · Two camera views</p></header>
-      <p class="task-summary">Identify the resident’s action from 16 frames per camera. The two test dates belong to a resident held out of training.</p>
+      <h3 id="pilot-recognition-title">Action recognition (40 clips)</h3>
       <div class="score-scroll" role="region" aria-labelledby="pilot-recognition-title" tabindex="0">
-        <table aria-labelledby="pilot-recognition-title" aria-describedby="pilot-recognition-note">
-          <thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th></tr></thead>
+        <table aria-labelledby="pilot-recognition-title" aria-description="Two camera views. Supervised scores report the mean and standard deviation across three seeds.">
+          <thead><tr><th scope="col">Method</th><th scope="col" class="training">Setting</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th></tr></thead>
           <tbody>
-              <tr><th scope="row"><a href="https://github.com/DAMO-NLP-SG/VideoLLaMA3">VideoLLaMA3-7B</a> <a class="paper" href="https://arxiv.org/abs/2501.13106" aria-label="VideoLLaMA3-7B paper">Paper</a><span class="method-detail">Zero-shot</span></th><td>12.5%</td><td>21.8%</td></tr>
-              <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3-VL">Qwen3-VL-4B-Instruct</a> <a class="paper" href="https://arxiv.org/abs/2511.21631" aria-label="Qwen3-VL-4B-Instruct paper">Paper</a><span class="method-detail">Zero-shot</span></th><td>7.5%</td><td>6.4%</td></tr>
-              <tr><th scope="row"><a href="https://github.com/MCG-NJU/VideoMAE">VideoMAE-B</a> + linear head <a class="paper" href="https://arxiv.org/abs/2203.12602" aria-label="VideoMAE encoder paper">Paper</a><span class="method-detail">Supervised on X-Family</span></th><td>71.7% ± 14.6%</td><td>68.1% ± 6.8%</td></tr>
-              <tr><th scope="row">Most frequent training class<span class="method-detail">Training-label baseline</span></th><td>20.0%</td><td>2.8%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/DAMO-NLP-SG/VideoLLaMA3">VideoLLaMA3-7B</a> <a class="paper" href="https://arxiv.org/abs/2501.13106" aria-label="VideoLLaMA3-7B paper" title="VideoLLaMA3-7B paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td class="training">Zero-shot</td><td>12.5%</td><td>21.8%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3-VL">Qwen3-VL-4B-Instruct</a> <a class="paper" href="https://arxiv.org/abs/2511.21631" aria-label="Qwen3-VL-4B-Instruct paper" title="Qwen3-VL-4B-Instruct paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td class="training">Zero-shot</td><td>7.5%</td><td>6.4%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/MCG-NJU/VideoMAE">VideoMAE-B</a> + linear head <a class="paper" href="https://arxiv.org/abs/2203.12602" aria-label="VideoMAE encoder paper" title="VideoMAE encoder paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td class="training">Supervised</td><td>71.7% ± 14.6%</td><td>68.1% ± 6.8%</td></tr>
+              <tr><th scope="row">Most frequent training class</th><td class="training">Baseline</td><td>20.0%</td><td>2.8%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="score-note" id="pilot-recognition-note">The first two models use their pretrained weights. For the supervised head, ± gives the standard deviation across three training seeds.</p>
     </article>
     <article class="pilot-task" id="pilot-grounding">
-      <header><h3 id="pilot-grounding-title">Temporal grounding</h3><p class="pilot-scope">19 test queries · Two camera views</p></header>
-      <p class="task-summary">Find the time interval that matches a text query. For 15 queries the action occurs in the footage. For four it is absent.</p>
+      <h3 id="pilot-grounding-title">Temporal grounding (19 queries)</h3>
       <div class="score-scroll" role="region" aria-labelledby="pilot-grounding-title" tabindex="0">
-        <table aria-labelledby="pilot-grounding-title" aria-describedby="pilot-grounding-note">
-          <thead><tr><th scope="col">Method</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">mAP</th><th scope="col">Absence F1</th></tr></thead>
+        <table aria-labelledby="pilot-grounding-title">
+          <thead><tr><th scope="col">Method</th><th scope="col">R@1 (IoU ≥ 0.5)</th><th scope="col">R@5 (IoU ≥ 0.5)</th><th scope="col">mAP@0.5</th><th scope="col">Absence F1</th></tr></thead>
           <tbody>
-              <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3-VL-Embedding">Qwen3-VL-Embedding-2B</a> <a class="paper" href="https://arxiv.org/abs/2601.04720" aria-label="Qwen3-VL-Embedding-2B paper">Paper</a></th><td>13.3%</td><td>20.0%</td><td>16.6%</td><td>33.3%</td></tr>
-              <tr><th scope="row"><a href="https://github.com/showlab/UniVTG">UniVTG</a> <a class="paper" href="https://arxiv.org/abs/2307.16715" aria-label="UniVTG paper">Paper</a></th><td>0.0%</td><td>0.0%</td><td>2.8%</td><td>0.0%</td></tr>
-              <tr><th scope="row"><a href="https://github.com/openai/CLIP">CLIP</a> pooled-window similarity <a class="paper" href="https://arxiv.org/abs/2103.00020" aria-label="CLIP encoder paper">Paper</a></th><td>0.0%</td><td>0.0%</td><td>1.2%</td><td>25.0%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3-VL-Embedding">Qwen3-VL-Embedding-2B</a> <a class="paper" href="https://arxiv.org/abs/2601.04720" aria-label="Qwen3-VL-Embedding-2B paper" title="Qwen3-VL-Embedding-2B paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td>13.3%</td><td>20.0%</td><td>16.6%</td><td>33.3%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/showlab/UniVTG">UniVTG</a> <a class="paper" href="https://arxiv.org/abs/2307.16715" aria-label="UniVTG paper" title="UniVTG paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td>0.0%</td><td>0.0%</td><td>2.8%</td><td>0.0%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/openai/CLIP">CLIP</a> pooled-window similarity <a class="paper" href="https://arxiv.org/abs/2103.00020" aria-label="CLIP encoder paper" title="CLIP encoder paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td>0.0%</td><td>0.0%</td><td>1.2%</td><td>25.0%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="score-note" id="pilot-grounding-note">A hit requires temporal IoU ≥ 0.5 with a labeled interval. The pilot uses provisional interval boundaries. Models use different image resolutions and frame budgets.</p>
     </article>
     <article class="pilot-task" id="pilot-reasoning">
-      <header><h3 id="pilot-reasoning-title">Video and device-log reasoning</h3><p class="pilot-scope">14 reviewed questions · Video + logs</p></header>
-      <p class="task-summary">Answer from synchronized camera footage and device logs. Ten questions have enough evidence to answer. Four require the model to abstain.</p>
+      <h3 id="pilot-reasoning-title">Video and device-log reasoning (14 questions)</h3>
       <div class="score-scroll" role="region" aria-labelledby="pilot-reasoning-title" tabindex="0">
-        <table aria-labelledby="pilot-reasoning-title" aria-describedby="pilot-reasoning-note">
+        <table aria-labelledby="pilot-reasoning-title">
           <thead><tr><th scope="col">Method</th><th scope="col">Overall accuracy</th><th scope="col">Answerable accuracy</th><th scope="col">Correct abstention</th></tr></thead>
           <tbody>
-              <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3-VL">Qwen3-VL-4B-Instruct</a> <a class="paper" href="https://arxiv.org/abs/2511.21631" aria-label="Qwen3-VL-4B-Instruct paper">Paper</a></th><td>28.6%</td><td>0.0%</td><td>100.0%</td></tr>
-              <tr><th scope="row"><a href="https://github.com/DAMO-NLP-SG/VideoLLaMA3">VideoLLaMA3-7B</a> <a class="paper" href="https://arxiv.org/abs/2501.13106" aria-label="VideoLLaMA3-7B paper">Paper</a></th><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/QwenLM/Qwen3-VL">Qwen3-VL-4B-Instruct</a> <a class="paper" href="https://arxiv.org/abs/2511.21631" aria-label="Qwen3-VL-4B-Instruct paper" title="Qwen3-VL-4B-Instruct paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td>28.6%</td><td>0.0%</td><td>100.0%</td></tr>
+              <tr><th scope="row"><a href="https://github.com/DAMO-NLP-SG/VideoLLaMA3">VideoLLaMA3-7B</a> <a class="paper" href="https://arxiv.org/abs/2501.13106" aria-label="VideoLLaMA3-7B paper" title="VideoLLaMA3-7B paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="score-note" id="pilot-reasoning-note">Both models scored 0/10 on answerable questions. Qwen’s four correct responses were all abstentions.</p>
     </article>
     <article class="pilot-task" id="pilot-forecasting">
-      <header><h3 id="pilot-forecasting-title">Device-event forecasting</h3><p class="pilot-scope">21,000 test cutoffs per horizon · Logs only</p></header>
-      <p class="task-summary">Predict which device receives the next command, including the possibility of no event. Each resident’s 70 days are split chronologically into 42 training, 14 validation and 14 test days.</p>
+      <h3 id="pilot-forecasting-title">Device-event forecasting (macro F1)</h3>
       <div class="score-scroll" role="region" aria-labelledby="pilot-forecasting-title" tabindex="0">
-        <table aria-labelledby="pilot-forecasting-title" aria-describedby="pilot-forecasting-note">
+        <table aria-labelledby="pilot-forecasting-title" aria-description="21,000 test cutoffs per horizon. GRU scores report the mean and standard deviation across three seeds.">
           <thead><tr><th scope="col">Method</th><th scope="col">1 min</th><th scope="col">5 min</th><th scope="col">15 min</th></tr></thead>
           <tbody>
-              <tr><th scope="row">GRU device-event forecaster <a class="paper" href="https://arxiv.org/abs/1406.1078" aria-label="Original GRU architecture paper">GRU paper</a><span class="method-detail">X-Family model using a gated recurrent unit</span></th><td>21.3% ± 1.2%</td><td>43.5% ± 2.0%</td><td>56.3% ± 1.3%</td></tr>
-              <tr><th scope="row">Previous-device lookup<span class="method-detail">Uses the most recently observed device</span></th><td>3.6%</td><td>8.9%</td><td>18.2%</td></tr>
-              <tr><th scope="row">Resident / calendar lookup<span class="method-detail">Uses resident, day type and time of day</span></th><td>3.6%</td><td>3.1%</td><td>12.0%</td></tr>
-              <tr><th scope="row">Training-frequency prior<span class="method-detail">Uses training-set device frequencies</span></th><td>3.6%</td><td>3.1%</td><td>2.8%</td></tr>
+              <tr><th scope="row">GRU device-event forecaster <a class="paper" href="https://arxiv.org/abs/1406.1078" aria-label="Original GRU architecture paper" title="Original GRU architecture paper"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pilot-paper"/></svg></a></th><td>21.3% ± 1.2%</td><td>43.5% ± 2.0%</td><td>56.3% ± 1.3%</td></tr>
+              <tr><th scope="row">Previous-device lookup</th><td>3.6%</td><td>8.9%</td><td>18.2%</td></tr>
+              <tr><th scope="row">Resident / calendar lookup</th><td>3.6%</td><td>3.1%</td><td>12.0%</td></tr>
+              <tr><th scope="row">Training-frequency prior</th><td>3.6%</td><td>3.1%</td><td>2.8%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="score-note" id="pilot-forecasting-note">Columns show macro F1 over classes present at each forecast horizon. GRU values give the mean ± standard deviation across three training seeds.</p>
     </article>
   </section>
 </main>
