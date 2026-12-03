@@ -102,3 +102,46 @@ footer span{font:500 1.25rem var(--sans);color:var(--ink)}
   letter-spacing: -.025em;
   text-wrap: pretty;
 }
+
+.pilot-results {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(2.6rem, 5vw, 4.25rem) clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 1.5rem;
+}
+.pilot-results h2 {
+  margin-bottom: .6rem;
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+  letter-spacing: -.045em;
+}
+.pilot-intro, .task-summary { max-width: 76ch; color: var(--muted); }
+.pilot-task { margin-top: clamp(2.15rem, 4vw, 3.3rem); }
+.pilot-task header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.2rem; }
+.pilot-task h3 { margin: 0; font-size: clamp(1.18rem, 2vw, 1.48rem); font-weight: 500; line-height: 1.3; letter-spacing: -.035em; }
+.pilot-scope, .score-note, .method-detail { color: #625a51; font-size: .82rem; }
+.task-summary { margin: .45rem 0 1rem; font-size: .95rem; }
+.score-scroll { overflow-x: auto; }
+.score-scroll:focus-visible { outline: 2px solid #a4522d; outline-offset: 3px; }
+.pilot-results table {
+  width: 100%; border-collapse: separate; border-spacing: 0; border-top: 1px solid #998f81;
+  font-size: .96rem; font-variant-numeric: tabular-nums lining-nums;
+}
+.pilot-results th, .pilot-results td { padding: .75rem .85rem; border-bottom: 1px solid #dedad2; vertical-align: middle; }
+.pilot-results th { font-weight: 500; }
+.pilot-results thead th { background: #f2efe9; color: #554c40; font-size: .84rem; line-height: 1.4; }
+.pilot-results th:first-child { text-align: left; width: 43%; }
+.pilot-results td, .pilot-results thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+.pilot-results td { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.035em; }
+.pilot-results tbody th a { color: #563d2c; text-decoration-color: #b69b83; text-underline-offset: .2em; }
+.pilot-results tbody th a:hover { text-decoration-color: currentColor; }
+.pilot-results .paper { display: inline-block; margin-left: .45rem; color: #6c5845; font-size: .78rem; }
+.method-detail { display: block; margin-top: .12rem; line-height: 1.4; }
+.score-note { margin-top: .65rem; max-width: 95ch; line-height: 1.5; }
+@media (max-width: 680px) {
+  .pilot-task header { display: block; }
+  .pilot-scope { margin-top: .3rem; }
+  .pilot-results th, .pilot-results td { padding: .65rem .48rem; }
+  .pilot-results thead th:not(:first-child) { white-space: normal; }
+  .pilot-results th:first-child { width: auto; min-width: 8.5rem; }
+  .pilot-results tbody th { font-size: .89rem; }
+  .pilot-results td { font-size: .86rem; }
+}
