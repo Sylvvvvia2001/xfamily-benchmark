@@ -154,7 +154,7 @@ footer span{font:500 1.25rem var(--sans);color:var(--ink)}
 .results .weighted { font-weight: 600; }
 .results .full-key, .results .full-rate { color: #366359; }
 .results .full-rate { margin-top: .08rem; font-size: .91em; }
-.results .limited-key, .results .limited :is(th,td,span,a,sup),
+.results .limited-key, .results .limited .method, .results .limited .method :is(span,a,sup),
 .results .low-coverage, .results .low-coverage span { color: #707070; }
 .results .limited .method a { text-decoration-color: #ababab; }
 .results select:focus-visible { outline: 2px solid #a4522d; outline-offset: 3px; }
