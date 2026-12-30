@@ -64,7 +64,11 @@ a:focus-visible{outline:3px solid #a4522d;outline-offset:4px}
 .facts dd{font:500 clamp(2rem,3.5vw,3rem)/1.2 var(--sans);font-variant-numeric:lining-nums}
 .facts dt{font-size:.99rem;color:#354b40;margin-top:.25rem}.facts p{font-size:.93rem;color:var(--muted)}
 footer{border-top:1px solid var(--rule);padding:1.25rem 0 1.8rem;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.91rem}
-footer span{font:500 1.25rem var(--sans);color:var(--ink)}
+footer>span{font:500 1.25rem var(--sans);color:var(--ink)}
+footer,footer nav{flex-wrap:wrap;gap:.6rem 1.5rem}
+footer nav{display:flex;align-items:center}
+footer nav a:last-child{color:var(--accent)}
+footer nav a:hover{text-decoration-thickness:2px}
 @media(max-width:680px){
  .wrap{width:calc(100% - 2.4rem)}
  .overview{display:block;padding:2.4rem 0}.overview p{margin-top:1.05rem}
